@@ -21,7 +21,7 @@ if [ -z "$HDMI" ]; then
 fi
 
 chosen=$(printf "󰹑 Mirror\n󰍺 Extend\n󰑓 Reset" | \
-    fuzzel --dmenu --no-icons --prompt="󰍹 Display: ")
+    ulaunch -d -p "󰍹 Display: ")
 
 [ -z "$chosen" ] && exit 0
 

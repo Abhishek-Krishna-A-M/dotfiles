@@ -309,5 +309,5 @@ for_window [app_id="pavucontrol"] floating enable, resize set 700 450
 #   MOZ_ENABLE_WAYLAND=1          # Firefox native Wayland
 #   ELECTRON_OZONE_PLATFORM_HINT=auto  # Electron/VS Code native Wayland
 #
-xwayland disable
+xwayland enable
 exec_always --no-startup-id "pkill sway_autotiler; sway_autotiler"
