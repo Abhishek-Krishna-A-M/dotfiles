@@ -38,14 +38,6 @@ vim.keymap.set('v', '>', '>gv', opts)
 vim.keymap.set('v', 'p', '"_dP', opts)
 
 -- =========================
--- WINDOWS
--- =========================
-vim.keymap.set('n', '<C-h>', '<C-w>h', opts)
-vim.keymap.set('n', '<C-j>', '<C-w>j', opts)
-vim.keymap.set('n', '<C-k>', '<C-w>k', opts)
-vim.keymap.set('n', '<C-l>', '<C-w>l', opts)
-
--- =========================
 -- BUFFERS (LEARNING-FRIENDLY)
 -- =========================
 vim.keymap.set('n', ']b', '<cmd>bnext<CR>', opts)
@@ -56,14 +48,5 @@ vim.keymap.set('n', '<leader>nb', '<cmd>enew<CR>', opts)
 -- =========================
 -- DIAGNOSTICS
 -- =========================
-vim.keymap.set('n', '[d', function()
-  vim.diagnostic.jump { count = -1, float = true }
-end)
-
-vim.keymap.set('n', ']d', function()
-  vim.diagnostic.jump { count = 1, float = true }
-end)
-
-vim.keymap.set('n', '<leader>d', vim.diagnostic.open_float)
 vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist)
 

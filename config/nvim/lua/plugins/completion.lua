@@ -1,6 +1,7 @@
 return {
   "saghen/blink.cmp",
-  event = "VeryLazy",
+  version = "1.*", -- Downloads prebuilt Rust fuzzy matcher (100x faster than Lua)
+  event = "InsertEnter",
 
   dependencies = {
     "L3MON4D3/LuaSnip",
@@ -19,15 +20,12 @@ return {
 
     keymap = {
       preset = "none",
-
       ["<Tab>"]   = { "select_next", "fallback" },
       ["<S-Tab>"] = { "select_prev", "fallback" },
-
-      ["<CR>"]  = { "accept", "fallback" },
-      ["<C-e>"] = { "cancel", "fallback" },
-
-      ["<C-d>"] = { "show_documentation" },
-      ["<C-u>"] = { "hide_documentation" },
+      ["<CR>"]    = { "accept", "fallback" },
+      ["<C-e>"]   = { "cancel", "fallback" },
+      ["<C-d>"]   = { "show_documentation" },
+      ["<C-u>"]   = { "hide_documentation" },
     },
 
     snippets = {
@@ -35,7 +33,7 @@ return {
     },
 
     fuzzy = {
-      implementation = "lua",
+      implementation = "prefer_rust_with_warning",
     },
   },
 }

@@ -24,11 +24,6 @@ require 'config.options'
 require 'config.keymaps'
 
 -- =====================================================================
---  Snippets (your custom snippets)
--- =====================================================================
-require 'config.snippets'
-
--- =====================================================================
 --  Setup lazy.nvim plugin manager
 -- =====================================================================
 local lazypath = vim.fn.stdpath 'data' .. '/lazy/lazy.nvim'
@@ -45,7 +40,7 @@ vim.opt.rtp:prepend(lazypath)
 -- =====================================================================
 require('lazy').setup('plugins', {
   change_detection = { notify = false },
-
+  rocks = { enabled = false },
   ui = {
     icons = vim.g.have_nerd_font and {} or {
       cmd = '⌘',
@@ -93,9 +88,18 @@ vim.api.nvim_create_autocmd('TextYankPost', {
   end,
 })
 
+-- Cache LSP error count so the statusline doesn't query diagnostics on every redraw
+local cached_err_count = ""
+vim.api.nvim_create_autocmd({ "DiagnosticChanged", "BufEnter" }, {
+  callback = function()
+    local count = #vim.diagnostic.get(0, { severity = vim.diagnostic.severity.ERROR })
+    cached_err_count = count > 0 and ("E:" .. count .. " ") or ""
+  end,
+})
+
 -- Simple, high-performance statusline
 function MyStatusLine()
-  local parts = {
+  return table.concat({
     "%#StatusLineMode# ",
     vim.fn.mode():upper(), -- Current Mode (NORMAL, INSERT, etc)
     " %#StatusLine# ",
@@ -104,19 +108,12 @@ function MyStatusLine()
     "%r",                  -- Read-only flag [RO]
     "%=",                  -- Alignment separator (Left | Right)
     "%#StatusLineLSP# ",
-    -- Simple LSP Diagnostic count (if LSP is attached)
-    (function()
-      local count = #vim.diagnostic.get(0, {severity = vim.diagnostic.severity.ERROR})
-      return count > 0 and ("E:" .. count .. " ") or ""
-    end)(),
+    cached_err_count,
     "%#StatusLine# ",
     "%l:%c ",              -- Line:Column
     "%p%% ",               -- Percentage through file
-  }
-  return table.concat(parts)
+  })
 end
-
-
 -- =====================================================================
 --  Modeline
 -- =====================================================================
